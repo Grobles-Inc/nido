@@ -1,8 +1,8 @@
 ---
 import { Image, getImage } from "astro:assets";
-import heroSlide1 from "../assets/images/hero-1.png";
-import heroSlide2 from "../assets/images/hero-2.webp";
-import heroSlide3 from "../assets/images/hero-3.webp";
+import heroSlide1 from "../assets/images/hero-1.jpg";
+import heroSlide2 from "../assets/images/hero-2.jpg";
+import heroSlide3 from "../assets/images/hero-3.jpg";
 
 const slides = [
   {
@@ -62,7 +62,7 @@ const heroPreload = await getImage({
 
 <section
   id="hero"
-  class="relative min-h-screen overflow-hidden pt-24 pb-14 lg:pt-32"
+  class="relative overflow-hidden py-24  lg:pt-32"
   aria-labelledby="hero-title"
 >
   <h1 id="hero-title" class="sr-only">
@@ -102,6 +102,12 @@ const heroPreload = await getImage({
                 fetchpriority={slide.eager ? "high" : "auto"}
                 class="h-full w-full object-cover"
               />
+              <!-- Degradado inferior para legibilidad de los textos -->
+              <div
+                class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"
+                aria-hidden="true"
+              >
+              </div>
               <div
                 class="absolute inset-x-0 bottom-0 z-10 flex justify-center p-5 pb-12 text-center sm:p-6 sm:pb-12 lg:justify-start lg:p-8 lg:pb-14 lg:text-left"
               >
@@ -134,54 +140,6 @@ const heroPreload = await getImage({
           ))
         }
 
-        <!-- Degradado inferior para legibilidad de los textos y controles -->
-        <div
-          class="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-40 bg-gradient-to-t from-black/70 to-transparent"
-          aria-hidden="true"
-        >
-        </div>
-
-        <button
-          type="button"
-          data-carousel-prev
-          class="absolute left-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/80 text-primary shadow-md transition hover:bg-white"
-          aria-label="Imagen anterior"
-        >
-          <svg
-            aria-hidden="true"
-            class="h-5 w-5"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            stroke-width="2.5"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              d="M15 19l-7-7 7-7"></path>
-          </svg>
-        </button>
-        <button
-          type="button"
-          data-carousel-next
-          class="absolute right-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/80 text-primary shadow-md transition hover:bg-white"
-          aria-label="Imagen siguiente"
-        >
-          <svg
-            aria-hidden="true"
-            class="h-5 w-5"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            stroke-width="2.5"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              d="M9 5l7 7-7 7"></path>
-          </svg>
-        </button>
-
         <div class="absolute top-3 right-3 z-20 flex gap-2">
           {
             slides.map((_, i) => (
@@ -211,7 +169,7 @@ const heroPreload = await getImage({
           novalidate
         >
           <h2
-            class="mb-4 text-center text-2xl font-bold text-primary"
+            class="mb-8 text-center text-3xl font-bold text-primary"
             id="form-inscripcion-title"
           >
             Agenda tu cita
@@ -296,35 +254,12 @@ const heroPreload = await getImage({
             </div>
           </div>
 
-          <!-- Hora -->
-          <div>
-            <label for="hora" class="mb-2 block text-sm font-medium text-primary">
-              Hora <span class="text-red-400">*</span>
-            </label>
-            <input
-              type="time"
-              id="hora"
-              name="hora"
-              class="input input-bordered w-full"
-              aria-required="true"
-              aria-describedby="hora-error"
-              required
-            />
-            <div
-              id="hora-error"
-              class="error-message mt-1 hidden text-sm text-red-400"
-              role="alert"
-            >
-              Seleccione una hora
-            </div>
-          </div>
-
           <button
             type="submit"
             id="submit-inscripcion-btn"
             class="btn btn-secondary btn-lg w-full"
           >
-            Agendar por WhatsApp
+            Agendar
           </button>
 
           <p
@@ -397,7 +332,7 @@ const heroPreload = await getImage({
     const start = () => {
       if (reduceMotion) return;
       stop();
-      timer = window.setInterval(() => goTo(index + 1), 5000);
+      timer = window.setInterval(() => goTo(index + 1), 2000);
     };
 
     root
@@ -504,11 +439,10 @@ const heroPreload = await getImage({
 
       const data = new FormData(form);
       openWhatsApp([
-        "*Nido Perulina - Agenda tu cita*",
+        "*Agendacion Cita*",
         `Padre/Madre: ${data.get("nombres")}`,
-        `Edad del niño/a: ${data.get("edad")}`,
+        `Edad Niña/Niño: ${data.get("edad")}`,
         `Día: ${data.get("dia")}`,
-        `Hora: ${data.get("hora")}`,
       ]);
 
       form.reset();
