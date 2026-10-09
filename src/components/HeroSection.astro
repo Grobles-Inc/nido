@@ -62,7 +62,7 @@ const heroPreload = await getImage({
 
 <section
   id="hero"
-  class="relative overflow-hidden py-24  lg:pt-32"
+class="relative overflow-hidden py-24 bg-secondary/50  lg:pt-32"
   aria-labelledby="hero-title"
 >
   <h1 id="hero-title" class="sr-only">
@@ -74,7 +74,7 @@ const heroPreload = await getImage({
   >
     <!-- Carrusel de imágenes -->
     <div
-      class="relative w-full overflow-hidden rounded-2xl shadow-xl"
+      class="relative order-2 w-full overflow-hidden rounded-2xl shadow-xl lg:order-1"
       role="region"
       aria-roledescription="carrusel"
       aria-label="Destacados de Nido Perulina"
@@ -159,7 +159,7 @@ const heroPreload = await getImage({
     </div>
 
     <!-- Formulario de inscripción -->
-    <div class="flex items-center justify-center">
+    <div class="order-1 flex items-center justify-center lg:order-2">
       <div class="w-full max-w-md">
         <form
           id="form-inscripcion"
@@ -257,7 +257,7 @@ const heroPreload = await getImage({
           <button
             type="submit"
             id="submit-inscripcion-btn"
-            class="btn btn-secondary btn-lg w-full"
+            class="btn btn-primary btn-lg w-full"
           >
             Agendar
           </button>
