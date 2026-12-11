@@ -5,7 +5,7 @@ import HeaderLink from "./HeaderLink.astro";
 
 <header
 	id="main-header"
-	class="fixed w-full py-6  bg-white  px-6 top-0 left-0 right-0 z-50 pointer-events-auto transition-all duration-300"
+	class="w-full py-6  bg-transparent  px-6 pointer-events-auto"
 >
 	<div class="container max-w-6xl mx-auto flex items-center justify-between">
 		<div class="flex items-center">
@@ -358,23 +358,6 @@ import HeaderLink from "./HeaderLink.astro";
 			const mobileLinks = mobileMenu.getElementsByTagName("a");
 			Array.from(mobileLinks).forEach((link) => {
 				link.addEventListener("click", () => toggleMenu(false));
-			});
-
-			window.addEventListener("scroll", () => {
-				const currentScrollY = window.scrollY;
-
-				if (currentScrollY > lastScrollY && currentScrollY > 100) {
-					// Ocultar header al hacer scroll hacia abajo
-					header.classList.add("-translate-y-full");
-					if (isMenuOpen) {
-						toggleMenu(false);
-					}
-				} else {
-					// Mostrar header al hacer scroll hacia arriba
-					header.classList.remove("-translate-y-full");
-				}
-
-				lastScrollY = currentScrollY;
 			});
 		}
 
