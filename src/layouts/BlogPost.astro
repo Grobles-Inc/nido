@@ -15,6 +15,12 @@ const ogImage = heroImage
 
 <html lang="es" data-theme="nido">
 	<head>
+		<script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-TTXCC9BK"></script>
+		<script is:inline>
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag('js', new Date());
+		</script>
 		<BaseHead title={title} description={description}>
 			<meta property="og:type" content="article" />
 			<meta property="og:title" content={title} />
