@@ -1,0 +1,61 @@
+---
+const benefits = [
+  {
+    label: "2x1 en matrícula para hermanos",
+    icon: 'https://img.icons8.com/?size=100&id=118951&format=png&color=000000',
+    bg: "bg-secondary/15",
+  },
+  {
+    label: "Metodología artística",
+    icon: 'https://img.icons8.com/?size=48&id=rufzEhS2OFRa&format=png',
+    bg: "bg-info",
+  },
+  {
+    label: "Talleres de verano",
+    icon: 'https://img.icons8.com/?size=100&id=80651&format=png&color=000000',
+    bg: "bg-success",
+  },
+  {
+    label: "Horario amplio",
+    icon: 'https://img.icons8.com/?size=100&id=119693&format=png&color=000000',
+    bg: "bg-neutral",
+  },
+  {
+    label: "Guardería",
+    icon: 'https://img.icons8.com/?size=100&id=WH9wRhVBP2G2&format=png&color=000000',
+    bg: "bg-accent",
+  },
+];
+---
+
+<section
+  id="beneficios"
+  class="bg-white py-12 lg:py-16"
+  aria-labelledby="benefits-title"
+>
+  <h2 id="benefits-title" class="sr-only">Beneficios de Nido Perulina</h2>
+
+  <ul
+    class="mx-auto grid w-full max-w-7xl grid-cols-2 gap-4 px-4 sm:grid-cols-3 lg:grid-cols-5 lg:gap-6"
+  >
+    {
+      benefits.map((benefit) => (
+        <li
+          class={`flex h-full flex-col items-center justify-start gap-3 rounded-3xl border border-primary/10 p-5 text-center shadow-lg transition-shadow hover:shadow-xl sm:p-6 ${benefit.bg}`}
+        >
+          <img
+            src={benefit.icon}
+            alt=""
+            aria-hidden="true"
+            class="size-12 shrink-0 object-contain"
+            loading="lazy"
+            decoding="async"
+          />
+          <p class="text-sm font-semibold leading-snug text-primary sm:text-base">
+            {benefit.label}
+          </p>
+        </li>
+      ))
+    }
+  </ul>
+</section>

@@ -9,6 +9,101 @@ import serviceAlianzas from "../assets/images/service-alianzas.webp";
 
 const cardWidths = [400, 600, 800];
 const cardSizes = "(min-width: 768px) 33vw, 100vw";
+const imageClass =
+  "absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500";
+
+
+const cards = [
+  {
+    id: "programa",
+    image: servicePrograma,
+    alt: "Niños aprendiendo en el aula del nido",
+    title: "Programa Educativo Integral",
+    description:
+      "Aprendizaje basado en el programa <strong>PRODIGIE</strong>, con enfoque lúdico, creativo y afectivo.",
+    tags: [
+      { label: "Educación", class: "bg-[#fff2ee] text-coral-red" },
+      { label: "PRODIGIE", class: "bg-[#fff2ee] text-coral-red" },
+      { label: "Lúdico", class: "bg-[#fff2ee] text-coral-red" },
+    ],
+    href: "/services/programa-educativo",
+    delay: 200,
+  },
+  {
+    id: "talleres",
+    image: serviceTalleres,
+    alt: "Niños participando en talleres de música, teatro, arte y circo",
+    title: "Talleres y Actividades",
+    description:
+      "<strong>Música, arte, teatro, circo y juegos</strong> que estimulan el desarrollo integral y la expresión.",
+    tags: [
+      { label: "Arte", class: "bg-[#f3eeff] text-indigo-600" },
+      { label: "Música", class: "bg-[#f3eeff] text-indigo-600" },
+      { label: "Circo", class: "bg-[#f3eeff] text-indigo-600" },
+    ],
+    href: "/services/talleres-actividades",
+    delay: 300,
+  },
+  {
+    id: "familiar",
+    image: serviceFamiliar,
+    alt: "Padres conversando con el equipo del nido",
+    title: "Acompañamiento Familiar",
+    description:
+      "<strong>Asesoría continua para padres</strong>, entrevistas personalizadas y apoyo emocional y legal.",
+    tags: [
+      { label: "Asesoría", class: "bg-[#fff9e6] text-amber-600" },
+      { label: "Legal", class: "bg-[#fff9e6] text-amber-600" },
+      { label: "Emocional", class: "bg-[#fff9e6] text-amber-600" },
+    ],
+    href: "/services/servicio-familiar",
+    delay: 400,
+  },
+  {
+    id: "seguimiento",
+    image: serviceSeguimiento,
+    alt: "Equipo multidisciplinario revisando el progreso de los niños",
+    title: "Seguimiento Individualizado",
+    description:
+      "Evaluación constante del progreso de cada niño por un <strong>equipo multidisciplinario</strong>.",
+    tags: [
+      { label: "Multidisciplinario", class: "bg-[#e8f5e9] text-green-600" },
+      { label: "Progreso", class: "bg-[#e8f5e9] text-green-600" },
+    ],
+    href: "/services/seguimiento-escolar",
+    delay: 500,
+  },
+  {
+    id: "formacion",
+    image: serviceFormacion,
+    alt: "Docentes del nido en un entorno profesional",
+    title: "Formación y Reconocimiento",
+    description:
+      "Equipo de <strong>docentes altamente calificados</strong>, reconocidos por su compromiso y vocación.",
+    tags: [
+      { label: "Docentes", class: "bg-[#e3f2fd] text-blue-600" },
+      { label: "Calidad", class: "bg-[#e3f2fd] text-blue-600" },
+    ],
+    href: "/services/formacion-reconocimiento",
+    delay: 600,
+  },
+  {
+    id: "alianzas",
+    image: serviceAlianzas,
+    alt: "Alianzas del nido con la comunidad educativa",
+    title: "Alianzas y Reconocimientos",
+    description:
+      "Participamos en <strong>proyectos educativos, convenios y redes locales</strong> que avalan nuestra calidad.",
+    tags: [
+      { label: "Convenios", class: "bg-[#fce4ec] text-pink-600" },
+      { label: "Redes", class: "bg-[#fce4ec] text-pink-600" },
+    ],
+    href: "/services/alianzas",
+    delay: 700,
+  },
+]
+
+const rows = [cards.slice(0, 3), cards.slice(3)];
 ---
 
 <section class="bg-primary/20" aria-labelledby="home-services-title">
@@ -28,266 +123,69 @@ const cardSizes = "(min-width: 768px) 33vw, 100vw";
         </h2>
       </div>
 
-  
+      {
+        rows.map((row, rowIndex) => (
+          <div class={`grid md:grid-cols-3 gap-8 ${rowIndex > 0 ? "mt-8" : ""}`}>
+            {row.map((card) => (
+              <div
+                class="bg-white rounded-2xl shadow-lg overflow-hidden transition-all hover:shadow-2xl group cursor-pointer text-left"
+                data-aos="fade-up"
+                data-aos-delay={card.delay}
+              >
+                <div class="relative h-56 w-full">
+                  {card.url ? (
+                    <img
+                      src={card.url}
+                      alt={card.alt}
+                      class={imageClass}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  ) : (
+                    <Image
+                      src={card.image}
+                      alt={card.alt}
+                      class={imageClass}
+                      widths={cardWidths}
+                      sizes={cardSizes}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  )}
+                </div>
 
-      <div class="grid md:grid-cols-3 gap-8">
-        <div
-          class="bg-white rounded-2xl shadow-lg overflow-hidden transition-all hover:shadow-2xl group cursor-pointer text-left"
-          data-aos="fade-up"
-          data-aos-delay="200"
-        >
-          <div class="relative h-56 w-full">
-            <Image
-              src={servicePrograma}
-              alt="Niños felices y aprendiendo en un aula"
-              class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-              widths={cardWidths}
-              sizes={cardSizes}
-              loading="lazy"
-              decoding="async"
-            />
-            
+                <div class="p-6">
+                  <h3 class="text-xl font-bold text-primary mb-2">{card.title}</h3>
+                  <p class="text-gray-600 mb-4 line-clamp-2" set:html={card.description} />
+
+                  <div class="flex flex-wrap gap-2 mb-4">
+                    {card.tags.map((tag) => (
+                      <span class={`text-xs font-medium px-2 py-0.5 rounded-md ${tag.class}`}>
+                        {tag.label}
+                      </span>
+                    ))}
+                  </div>
+
+                  <hr class="border-gray-100 my-3" />
+
+                  <div class="flex justify-between items-center mt-3">
+                    <a
+                      href={card.href}
+                      class="text-primary font-semibold hover:underline flex items-center"
+                    >
+                      Conocer más
+                      <span class="ml-1 transition-transform group-hover:translate-x-1">→</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
-          
-          <div class="p-6">
-            <h3 class="text-xl font-bold text-primary mb-2">
-              Programa Educativo Integral
-            </h3>
-            <p class="text-gray-600 mb-4 line-clamp-2">
-              Aprendizaje basado en el programa <strong>PRODIGIE</strong>, con enfoque lúdico, creativo y afectivo.
-            </p>
-            
-            <div class="flex flex-wrap gap-2 mb-4">
-                <span class="text-xs font-medium bg-[#fff2ee] text-coral-red px-2 py-0.5 rounded-md">Educación</span>
-                <span class="text-xs font-medium bg-[#fff2ee] text-coral-red px-2 py-0.5 rounded-md">PRODIGIE</span>
-                <span class="text-xs font-medium bg-[#fff2ee] text-coral-red px-2 py-0.5 rounded-md">Lúdico</span>
-            </div>
-
-            <hr class="border-gray-100 my-3">
-
-            <div class="flex justify-between items-center mt-3">
-              <a href="/services/programa-educativo" class="text-primary font-semibold hover:underline flex items-center"> 
-                Conocer más 
-                <span class="ml-1 transition-transform group-hover:translate-x-1">→</span>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div
-          class="bg-white rounded-2xl shadow-lg overflow-hidden transition-all hover:shadow-2xl group cursor-pointer text-left"
-          data-aos="fade-up"
-          data-aos-delay="300"
-        >
-          <div class="relative h-56 w-full">
-            <Image
-              src={serviceTalleres}
-              alt="Niños participando en talleres de música y arte"
-              class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-              widths={cardWidths}
-              sizes={cardSizes}
-              loading="lazy"
-              decoding="async"
-            />
-            
-          </div>
-          
-          <div class="p-6">
-            <h3 class="text-xl font-bold text-primary mb-2">
-              Talleres y Actividades
-            </h3>
-            <p class="text-gray-600 mb-4 line-clamp-2">
-              <strong>Música, arte, teatro, circo y juegos</strong> que estimulan el desarrollo integral y la expresión.
-            </p>
-
-            <div class="flex flex-wrap gap-2 mb-4">
-                <span class="text-xs font-medium bg-[#f3eeff] text-indigo-600 px-2 py-0.5 rounded-md">Arte</span>
-                <span class="text-xs font-medium bg-[#f3eeff] text-indigo-600 px-2 py-0.5 rounded-md">Música</span>
-                <span class="text-xs font-medium bg-[#f3eeff] text-indigo-600 px-2 py-0.5 rounded-md">Circo</span>
-            </div>
-
-            <hr class="border-gray-100 my-3">
-
-            <div class="flex justify-between items-center mt-3">
-              <a href="/services/talleres-actividades" class="text-primary font-semibold hover:underline flex items-center"> 
-                Conocer más 
-                <span class="ml-1 transition-transform group-hover:translate-x-1">→</span>
-              </a>  
-            </div>
-          </div>
-        </div>
-
-        <div
-          class="bg-white rounded-2xl shadow-lg overflow-hidden transition-all hover:shadow-2xl group cursor-pointer text-left"
-          data-aos="fade-up"
-          data-aos-delay="400"
-        >
-          <div class="relative h-56 w-full">
-            <Image
-              src={serviceFamiliar}
-              alt="Padres hablando con un consejero"
-              class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-              widths={cardWidths}
-              sizes={cardSizes}
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-          
-          <div class="p-6">
-            <h3 class="text-xl font-bold text-primary mb-2">
-              Acompañamiento Familiar
-            </h3>
-            <p class="text-gray-600 mb-4 line-clamp-2">
-              <strong>Asesoría continua para padres</strong>, entrevistas personalizadas y apoyo emocional y legal.
-            </p>
-
-            <div class="flex flex-wrap gap-2 mb-4">
-                <span class="text-xs font-medium bg-[#fff9e6] text-amber-600 px-2 py-0.5 rounded-md">Asesoría</span>
-                <span class="text-xs font-medium bg-[#fff9e6] text-amber-600 px-2 py-0.5 rounded-md">Legal</span>
-                <span class="text-xs font-medium bg-[#fff9e6] text-amber-600 px-2 py-0.5 rounded-md">Emocional</span>
-            </div>
-
-            <hr class="border-gray-100 my-3">
-
-            <div class="flex justify-between items-center mt-3">
-              <a href="/services/servicio-familiar" class="text-primary font-semibold hover:underline flex items-center"> 
-                Conocer más 
-                <span class="ml-1 transition-transform group-hover:translate-x-1">→</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="grid md:grid-cols-3 gap-8 mt-8">
-         <div
-          class="bg-white rounded-2xl shadow-lg overflow-hidden transition-all hover:shadow-2xl group cursor-pointer text-left"
-          data-aos="fade-up"
-          data-aos-delay="500"
-        >
-          <div class="relative h-56 w-full">
-            <Image
-              src={serviceSeguimiento}
-              alt="Equipo multidisciplinario revisando un gráfico de progreso"
-              class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-              widths={cardWidths}
-              sizes={cardSizes}
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-          
-          <div class="p-6">
-            <h3 class="text-xl font-bold text-primary mb-2">
-              Seguimiento Individualizado
-            </h3>
-            <p class="text-gray-600 mb-4 line-clamp-2">
-              Evaluación constante del progreso de cada niño por un <strong>equipo multidisciplinario</strong>.
-            </p>
-            
-            <div class="flex flex-wrap gap-2 mb-4">
-                <span class="text-xs font-medium bg-[#e8f5e9] text-green-600 px-2 py-0.5 rounded-md">Multidisciplinario</span>
-                <span class="text-xs font-medium bg-[#e8f5e9] text-green-600 px-2 py-0.5 rounded-md">Progreso</span>
-            </div>
-
-            <hr class="border-gray-100 my-3">
-
-            <div class="flex justify-between items-center mt-3">
-              <a href="/services/seguimiento-escolar" class="text-primary font-semibold hover:underline flex items-center"> 
-                Conocer más 
-                <span class="ml-1 transition-transform group-hover:translate-x-1">→</span>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div
-          class="bg-white rounded-2xl shadow-lg overflow-hidden transition-all hover:shadow-2xl group cursor-pointer text-left"
-          data-aos="fade-up"
-          data-aos-delay="600"
-        >
-          <div class="relative h-56 w-full">
-            <Image
-              src={serviceFormacion}
-              alt="Profesores calificados en un entorno profesional"
-              class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-              widths={cardWidths}
-              sizes={cardSizes}
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-          
-          <div class="p-6">
-            <h3 class="text-xl font-bold text-primary mb-2">
-              Formación y Reconocimiento
-            </h3>
-            <p class="text-gray-600 mb-4 line-clamp-2">
-              Equipo de <strong>docentes altamente calificados</strong>, reconocidos por su compromiso y vocación.
-            </p>
-            
-            <div class="flex flex-wrap gap-2 mb-4">
-                <span class="text-xs font-medium bg-[#e3f2fd] text-blue-600 px-2 py-0.5 rounded-md">Docentes</span>
-                <span class="text-xs font-medium bg-[#e3f2fd] text-blue-600 px-2 py-0.5 rounded-md">Calidad</span>
-            </div>
-
-            <hr class="border-gray-100 my-3">
-
-            <div class="flex justify-between items-center mt-3">
-              <a href="/services/formacion-reconocimiento" class="text-primary font-semibold hover:underline flex items-center"> 
-                Conocer más 
-                <span class="ml-1 transition-transform group-hover:translate-x-1">→</span>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div
-          class="bg-white rounded-2xl shadow-lg overflow-hidden transition-all hover:shadow-2xl group cursor-pointer text-left"
-          data-aos="fade-up"
-          data-aos-delay="700"
-        >
-          <div class="relative h-56 w-full">
-            <Image
-              src={serviceAlianzas}
-              alt="Personas dándose la mano en señal de alianza"
-              class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-              widths={cardWidths}
-              sizes={cardSizes}
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-          
-          <div class="p-6">
-            <h3 class="text-xl font-bold text-primary mb-2">
-              Alianzas y Reconocimientos
-            </h3>
-            <p class="text-gray-600 mb-4 line-clamp-2">
-              Participamos en <strong>proyectos educativos, convenios y redes locales</strong> que avalan nuestra calidad.
-            </p>
-            
-            <div class="flex flex-wrap gap-2 mb-4">
-                <span class="text-xs font-medium bg-[#fce4ec] text-pink-600 px-2 py-0.5 rounded-md">Convenios</span>
-                <span class="text-xs font-medium bg-[#fce4ec] text-pink-600 px-2 py-0.5 rounded-md">Redes</span>
-            </div>
-
-            <hr class="border-gray-100 my-3">
-
-            <div class="flex justify-between items-center mt-3">
-              <a href="/services/alianzas" class="text-primary font-semibold hover:underline flex items-center"> 
-                Conocer más 
-                <span class="ml-1 transition-transform group-hover:translate-x-1">→</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
+        ))
+      }
     </div>
   </div>
 </section>
-
 
 <style>
   .text-coral-red {

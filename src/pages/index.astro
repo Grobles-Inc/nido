@@ -1,15 +1,21 @@
 ---
 import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
 import HeroSection from "../components/HeroSection.astro";
+import BenefitsStrip from "../components/BenefitsStrip.astro";
+import PricingSection from "../components/PricingSection.astro";
 import AboutSection from "../components/AboutSection.astro";
 import ServicesSection from "../components/ServicesSection.astro";
+import SummerWorkshopsSection from "../components/SummerWorkshopsSection.astro";
 import HomeSection from "../components/HomeSection.astro";
 import Page from "../layouts/Page.astro";
 ---
 
 <Page title={SITE_TITLE} description={SITE_DESCRIPTION}>
 	<HeroSection />
+	<BenefitsStrip />
+	<PricingSection />
 	<AboutSection />
 	<ServicesSection />
+	<SummerWorkshopsSection />
 	<HomeSection />
 </Page>

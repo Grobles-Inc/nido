@@ -9,12 +9,12 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/mdx": "8.0.2",
-    "@astrojs/netlify": "8.2.6",
-    "@astrojs/rss": "4.0.19",
-    "@astrojs/sitemap": "3.7.4",
+    "@astrojs/mdx": "8.2.1",
+    "@astrojs/netlify": "8.3.1",
+    "@astrojs/rss": "4.0.20",
+    "@astrojs/sitemap": "3.7.8",
     "@tailwindcss/vite": "^4.3.3",
-    "astro": "7.3.5",
+    "astro": "7.5.5",
     "gsap": "^3.15.0",
     "tailwindcss": "^4.3.3"
   },

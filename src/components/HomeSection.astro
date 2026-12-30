@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import whyImage from "../assets/images/hero-3.webp";
 import faqImage from "../assets/images/home-faq.webp";
+import GoogleReviewsVideosSection from "./GoogleReviewsVideosSection.astro";
 
 interface Props {
   title?: string;
@@ -25,9 +26,9 @@ interface Props {
 
       <p class="text-center text-xl max-w-3xl mx-auto mb-16">
         En Nido Perulina, nuestra principal prioridad es el crecimiento y la
-        felicidad de tu hijo. Ofrecemos un entorno acogedor y estimulante donde
-        los niños pueden explorar, aprender y desarrollar habilidades esenciales
-        para la vida.
+        felicidad de tu hijo. Nuestra metodología pone el arte al frente: música,
+        teatro, arte y circo como herramientas para explorar, aprender y
+        desarrollar habilidades esenciales para la vida.
       </p>
     </div>
 
@@ -81,10 +82,16 @@ interface Props {
           <h3 class="text-primary text-4xl font-bold mb-2">
             ¿Por qué somos diferentes?
           </h3>
-          <p class="text-lg">
-            Creamos y gestionamos nuestros propios materiales educativos para un
-            aprendizaje integral.
+          <p class="text-lg mb-4">
+            Metodología artística al frente: integramos música, teatro, arte y
+            circo en el día a día para un aprendizaje vivencial y creativo.
           </p>
+          <div class="flex flex-wrap justify-center gap-2">
+            <span class="text-xs font-medium bg-[#f3eeff] text-indigo-600 px-2 py-0.5 rounded-md">Música</span>
+            <span class="text-xs font-medium bg-[#fff2ee] text-coral-red px-2 py-0.5 rounded-md">Teatro</span>
+            <span class="text-xs font-medium bg-[#e8f5e9] text-green-600 px-2 py-0.5 rounded-md">Arte</span>
+            <span class="text-xs font-medium bg-[#fff9e6] text-amber-600 px-2 py-0.5 rounded-md">Circo</span>
+          </div>
         </div>
 
         <div class="text-center" data-aos="fade-up" data-aos-delay="200">
@@ -119,6 +126,8 @@ interface Props {
     </div>
   </div>
 </section>
+
+<GoogleReviewsVideosSection />
 
 <!--! Sección de pasos -->
 <section class="py-20 px-4 bg-primary/20" aria-labelledby="home-steps-title">
@@ -310,6 +319,10 @@ interface Props {
   }
 
   .collapse-plus .collapse-title:after {
+    color: #ff6b6b;
+  }
+
+  .text-coral-red {
     color: #ff6b6b;
   }
 </style>

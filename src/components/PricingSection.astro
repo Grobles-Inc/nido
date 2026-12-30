@@ -1,0 +1,98 @@
+<section
+  id="precios"
+  class="bg-base-100 py-12 lg:py-16"
+  aria-labelledby="pricing-title"
+>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-10">
+      <h2 id="pricing-title" class="text-3xl md:text-4xl font-bold text-primary">
+        Precios
+      </h2>
+      <p class="mt-3 text-base-content/70">
+        Tarifa única con todo incluido para tu hijo.
+      </p>
+    </div>
+
+    <ul class="grid w-full grid-cols-1 gap-6 md:grid-cols-2">
+      <!-- Tarifa única -->
+      <li class="rounded-3xl border border-primary/10 bg-info p-6 md:p-8">
+        <h3 class="text-lg font-bold text-primary">Tarifa única</h3>
+        <p class="mt-1 text-4xl font-extrabold text-primary">
+          S/ 750
+        </p>
+        <p class="mt-2 text-sm text-base-content/70">
+          Pago único de matrícula.
+        </p>
+        <ul class="mt-5 space-y-3">
+          {[
+            "Matrícula anual",
+            "Materiales didácticos y artísticos",
+            "Talleres de verano",
+            "Seguro escolar",
+          ].map((item) => (
+            <li class="flex items-start gap-2">
+              <svg
+                aria-hidden="true"
+                class="shrink-0 w-5 h-5 text-primary"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="2.5"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M5 13l4 4L19 7"
+                />
+              </svg>
+              <span class="text-sm">{item}</span>
+            </li>
+          ))}
+        </ul>
+      </li>
+
+      <!-- 2x1 hermanos -->
+      <li class="rounded-3xl border border-primary/10 bg-secondary/15 p-6 md:p-8">
+        <h3 class="text-lg font-bold text-primary">2×1 para hermanos</h3>
+        <p class="mt-1 text-sm text-base-content/70">
+          Descuento en la matrícula del segundo hermano inscrito.
+        </p>
+        <ul class="mt-5 space-y-3 text-sm text-base-content/70">
+          {[
+            "Aplica al segundo hermano.",
+            "Válido solo en matrícula.",
+            "No acumulable con otras promociones.",
+            "Sujeto a disponibilidad de cupos.",
+          ].map((item) => (
+            <li class="flex items-start gap-2">
+              <svg
+                aria-hidden="true"
+                class="shrink-0 w-5 h-5 text-primary"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="2.5"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M5 13l4 4L19 7"
+                />
+              </svg>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </li>
+    </ul>
+
+    <div class="mt-10 text-center">
+      <a
+        href="#form-inscripcion"
+        class="btn btn-primary btn-lg"
+      >
+        Agenda tu visita
+      </a>
+    </div>
+  </div>
+</section>
